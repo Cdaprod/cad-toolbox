@@ -36,5 +36,10 @@ jobs:
           script = re.search(r'<script>\s*(.*?)</script>', html, re.S)
           assert script, 'Missing bundled script'
           Path('/tmp/cad-viewer.js').write_text(script.group(1))
+          ext = re.search(r'<script id="viewer-enhancements">\s*(.*?)</script>', html, re.S)
+          assert ext, 'Missing inline navigation script'
+          Path('/tmp/cad-viewer-enhancements.js').write_text(ext.group(1))
           PY
           node --check /tmp/cad-viewer.js
+          node --check /tmp/cad-viewer-enhancements.js
+          node --check viewer/enhancements.js
