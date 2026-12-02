@@ -193,6 +193,7 @@
   filesInput.addEventListener('change', (event) => {
     for (const file of event.target.files) selectedFiles.set(file.webkitRelativePath || file.name, file);
   }, true);
+  filesInput.addEventListener('change', () => queueMicrotask(() => { synchronize(); handleSelected(); }));
 
   const textDecoder = new TextDecoder();
   async function embeddedBytes(entry) {
