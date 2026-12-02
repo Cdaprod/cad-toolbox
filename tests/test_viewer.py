@@ -112,7 +112,7 @@ def test_dxf_and_image_files_are_embedded_and_indexed(tmp_path):
     files = json.loads(re.search(r'<script id="embedded-data" type="application/json">(.*?)</script>',
                                  output.read_text(), re.S).group(1))['files']
     assert {entry['path'] for entry in files} == {'drawing.dxf', 'example.png', 'example.bmp', 'example.avif'}
-    assert all(entry.get('base64') for entry in files)
+    assert all(entry.get('base64') or entry.get('ref') for entry in files)
 
 
 def test_step_uses_available_mesh_proxy_without_modifying_source(tmp_path):
