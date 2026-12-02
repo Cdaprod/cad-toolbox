@@ -25,7 +25,7 @@ def _priority(path: Path) -> tuple[int, str]:
     stem = path.stem.lower()
     primary = any(word in stem for word in ('assembly', 'enclosure', 'top', 'bottom', 'stencil'))
     return (0 if primary else 1 if path.suffix.lower() in {'.3mf', '.stl', '.glb', '.obj'} else 2,
-            path.as_posix().lower())
+            0 if path.suffix.lower() == '.stl' else 1, path.as_posix().lower())
 
 
 def _thumbnail(path: Path) -> bytes | None:
