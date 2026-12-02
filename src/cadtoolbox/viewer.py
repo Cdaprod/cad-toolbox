@@ -16,7 +16,7 @@ from pathlib import Path
 
 EXTENSIONS = {'.stl', '.obj', '.3mf', '.ply', '.glb', '.gltf', '.step', '.stp',
               '.iges', '.igs', '.fcstd', '.scad', '.dxf', '.svg', '.png', '.jpg',
-              '.jpeg', '.webp', '.gif', '.gcode', '.gco', '.nc'}
+              '.jpeg', '.webp', '.gif', '.bmp', '.avif', '.gcode', '.gco', '.nc'}
 MARKER = re.compile(r'(<script id="embedded-data" type="application/json">).*?(</script>)', re.S)
 
 
@@ -67,6 +67,7 @@ def build(root: Path, output: Path, max_file_mb: float = 32, max_total_mb: float
         if path.suffix.lower() in EXTENSIONS:
             candidate_paths.append((rel, path))
     candidate_paths.sort(key=lambda pair: _priority(pair[0]))
+    available = {rel.as_posix().lower(): rel.as_posix() for rel, _ in candidate_paths}
 
     files: list[dict] = []
     used = 0
@@ -76,6 +77,17 @@ def build(root: Path, output: Path, max_file_mb: float = 32, max_total_mb: float
     for rel, path in candidate_paths:
         size = path.stat().st_size
         entry: dict = {'path': rel.as_posix(), 'size': size}
+        if path.suffix.lower() in {'.step', '.stp', '.iges', '.igs'}:
+            # A B-rep needs a CAD kernel; associate existing mesh previews without pretending
+            # that the browser can directly tessellate STEP/IGES files.
+            for directory in (rel.parent, Path('exports')):
+                for suffix in ('.stl', '.3mf', '.glb', '.obj', '.ply'):
+                    candidate = (directory / (rel.stem + suffix)).as_posix().lower()
+                    if candidate in available:
+                        entry['proxy'] = available[candidate]
+                        break
+                if 'proxy' in entry:
+                    break
         payload: bytes | None = None
         if path.suffix.lower() == '.fcstd':
             payload = _thumbnail(path)
