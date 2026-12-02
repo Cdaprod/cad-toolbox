@@ -105,11 +105,24 @@ small enough to clone quickly from your MacBook or iPhone.
 
 Copy `viewer/index.html` anywhere and open it in a browser that permits local
 JavaScript and WebGL. Use **Open files** to select one or more files; the HTML
-has no runtime network or server dependencies. Drag to orbit, pinch to zoom,
-and use Reset view to fit the model. STL, OBJ, PLY, 3MF and self-contained GLB
-render in 3D; images and SVG display directly. FreeCAD files show their embedded
-thumbnail when present. STEP, IGES, OpenSCAD, DXF and G-code are indexed but
-need an exported mesh or image for a preview. External glTF resources are not
+has no runtime network or server dependencies. Use the semi-transparent **‹ / ›**
+buttons inside the viewport (or desktop left/right arrow keys) to browse
+filtered artifacts without scrolling back to the dropdown. The counter shows
+the current file position. Use the fullscreen control to focus on the artifact;
+iOS browsers without the Fullscreen API use a fixed-position viewport fallback.
+For images, pinch to zoom, drag to pan after zooming, double-tap/click to zoom,
+and swipe left/right to change files when not zoomed. For 3D models, drag to
+orbit, pinch to zoom, and Reset view to fit the model. GPU drawing pauses while
+viewing images or when the tab is hidden. STL, OBJ, PLY, 3MF and self-contained GLB
+render in 3D; PNG/JPEG/WebP/GIF/SVG/BMP/AVIF images display directly.
+Simple ASCII DXF files render as actual scalable SVG geometry (LINE, CIRCLE,
+ARC, LWPOLYLINE, POINT); entities such as blocks, dimensions, hatches and
+splines need a dedicated converter and are reported as unsupported or approximated. FreeCAD files show their embedded
+thumbnail when present. STEP/IGES are indexed and display an existing same-stem exported STL/3MF/GLB
+mesh proxy where one is available (in the model directory or `exports/`).
+This is a tessellated *preview*, not an editable B-rep or in-browser STEP
+importer. Without a matching proxy, the viewer reports that conversion is
+needed. OpenSCAD and G-code still require a preview export. External glTF resources are not
 loaded; export a self-contained GLB instead.
 
 To make a repository-specific copy with a recursive index and embedded files:
