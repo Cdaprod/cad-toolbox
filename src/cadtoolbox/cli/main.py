@@ -112,7 +112,7 @@ def build_parser():
     p = viewer_sub.add_parser("build", help="Embed a repository index and previews")
     p.add_argument("directory", nargs="?", default=".")
     p.add_argument("--output")
-    p.add_argument("--max-file-mb", type=float, default=5)
+    p.add_argument("--max-file-mb", type=float, default=32)
     p.add_argument("--max-total-mb", type=float, default=30)
     p.set_defaults(func=cmd_viewer_build)
 
