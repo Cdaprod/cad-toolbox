@@ -1,0 +1,40 @@
+name: Portable model viewer
+on:
+  push:
+    paths:
+      - 'src/cadtoolbox/viewer.py'
+      - 'src/cadtoolbox/cli/main.py'
+      - 'viewer/**'
+      - 'tests/test_viewer.py'
+      - '.github/workflows/viewer-tests.yml'
+  pull_request:
+    paths:
+      - 'src/cadtoolbox/viewer.py'
+      - 'src/cadtoolbox/cli/main.py'
+      - 'viewer/**'
+      - 'tests/test_viewer.py'
+      - '.github/workflows/viewer-tests.yml'
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q tests/test_viewer.py
+      - name: Check bundled offline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('viewer/index.html').read_text()
+          script = re.search(r'<script>\s*(.*?)</script>', html, re.S)
+          assert script, 'Missing bundled script'
+          Path('/tmp/cad-viewer.js').write_text(script.group(1))
+          PY
+          node --check /tmp/cad-viewer.js
