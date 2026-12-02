@@ -126,4 +126,5 @@ def test_step_uses_available_mesh_proxy_without_modifying_source(tmp_path):
                                  output.read_text(), re.S).group(1))['files']
     step = next(entry for entry in files if entry['path'].endswith('plate.step'))
     assert step['proxy'] == 'exports/plate.stl'
+    assert 'base64' not in step
     assert (tmp_path / 'cad' / 'plate.step').read_text() == 'ISO-10303-21;'
