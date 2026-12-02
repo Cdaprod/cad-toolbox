@@ -40,7 +40,7 @@ The repo is organized **operation first, application second**.
 - reference envelopes and placement helpers
 
 ### Recipes
-- Doesbot CNC enclosure in build123d
+- Historical Doesbot CNC enclosure example in build123d — see the [authoritative Doesbot enclosure repository](https://github.com/Cdaprod/doesbot-cnc-enclosure) for the current FreeCAD master and validated mesh exports; older local toolbox exports are not the current mechanical authority.
 - STEP → STL
 - mesh → repaired mesh
 - align model to origin
