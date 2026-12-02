@@ -100,3 +100,36 @@ If it is a specific solved workflow, use `recipes/<workflow>/`.
 Do not turn this repository into a dump of downloaded STEP/STL files. Keep
 project models in your separate 3D-model repository. This repo should stay
 small enough to clone quickly from your MacBook or iPhone.
+
+## Portable model browser
+
+Copy `viewer/index.html` anywhere and open it in a browser that permits local
+JavaScript and WebGL. Use **Open files** to select one or more files; the HTML
+has no runtime network or server dependencies. Drag to orbit, pinch to zoom,
+and use Reset view to fit the model. STL, OBJ, PLY, 3MF and self-contained GLB
+render in 3D; images and SVG display directly. FreeCAD files show their embedded
+thumbnail when present. STEP, IGES, OpenSCAD, DXF and G-code are indexed but
+need an exported mesh or image for a preview. External glTF resources are not
+loaded; export a self-contained GLB instead.
+
+To make a repository-specific copy with a recursive index and embedded files:
+
+```sh
+cad viewer build /path/to/repository
+# Default output: /path/to/repository/viewer/index.html
+cad viewer build /path/to/repository --output /path/to/browser.html --max-file-mb 10 --max-total-mb 50
+```
+
+The defaults embed at most 5 MiB per file and 30 MiB total (before base64
+encoding); larger files remain indexed and can be selected manually. FreeCAD
+thumbnails are embedded instead of the complete document. The generated file
+is standalone and carries its previews when copied elsewhere. Browsers cannot
+silently enumerate adjacent folders; select files manually or regenerate the
+index when repository contents change. Large files may exceed mobile memory.
+Working Copy/iOS behavior must be tested on the actual device.
+
+The viewer bundles Three.js 0.180.0 and its example loaders under the MIT
+license. To rebuild the bundled application after editing `viewer/app.js`,
+install `three@0.180.0` and `esbuild@0.25.10` in a temporary build directory,
+bundle `app.js` as a minified IIFE, and replace the final inline script in the
+HTML. No build tools are needed to use the HTML.

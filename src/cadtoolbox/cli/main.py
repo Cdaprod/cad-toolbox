@@ -95,9 +95,26 @@ def cmd_make_port_cutter(args):
     export_step(shape, args.output)
     print(args.output)
 
+def cmd_viewer_build(args):
+    from cadtoolbox.viewer import build
+    root = Path(args.directory)
+    output = Path(args.output) if args.output else root / "viewer" / "index.html"
+    count, embedded, size = build(root, output, args.max_file_mb, args.max_total_mb)
+    print(f"{output}: {count} indexed, {embedded} embedded ({size / 1024 / 1024:.1f} MiB)")
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="cad", description="Cdaprod CAD toolbox")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    viewer = sub.add_parser("viewer", help="Build a portable model browser")
+    viewer_sub = viewer.add_subparsers(dest="viewer_command", required=True)
+    p = viewer_sub.add_parser("build", help="Embed a repository index and previews")
+    p.add_argument("directory", nargs="?", default=".")
+    p.add_argument("--output")
+    p.add_argument("--max-file-mb", type=float, default=5)
+    p.add_argument("--max-total-mb", type=float, default=30)
+    p.set_defaults(func=cmd_viewer_build)
 
     p = sub.add_parser("backend", help="Show optional backend availability")
     p.set_defaults(func=cmd_backend)
