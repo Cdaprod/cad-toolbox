@@ -20,7 +20,7 @@ EXTENSIONS = {'.stl', '.obj', '.3mf', '.ply', '.glb', '.gltf', '.step', '.stp',
 MARKER = re.compile(r'(<script id="embedded-data" type="application/json">).*?(</script>)', re.S)
 
 
-def _priority(path: Path) -> tuple[int, str]:
+def _priority(path: Path) -> tuple[int, int, str]:
     """Reserve the budget for named assembly/part exports before example presets."""
     stem = path.stem.lower()
     primary = any(word in stem for word in ('assembly', 'enclosure', 'top', 'bottom', 'stencil'))
