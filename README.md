@@ -103,6 +103,10 @@ small enough to clone quickly from your MacBook or iPhone.
 
 ## Portable model browser
 
+[![Example CAD artifact — Doesbot V24 closed assembly](https://raw.githubusercontent.com/Cdaprod/doesbot-cnc-enclosure/a6c278b22cc581f428634866a715187d5d3450ba/previews/closed-assembly.png)](viewer/index.html)
+
+*Example geometry from the authoritative Doesbot enclosure project; select the image to locate the portable HTML viewer.*
+
 Copy `viewer/index.html` anywhere and open it in a browser that permits local
 JavaScript and WebGL. Use **Open files** to select one or more files; the HTML
 has no runtime network or server dependencies. Use the semi-transparent **‹ / ›**
