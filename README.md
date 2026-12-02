@@ -120,9 +120,7 @@ cad viewer build /path/to/repository
 cad viewer build /path/to/repository --output /path/to/browser.html --max-file-mb 10 --max-total-mb 50
 ```
 
-The defaults embed at most 5 MiB per file and 30 MiB total (before base64
-encoding); larger files remain indexed and can be selected manually. FreeCAD
-thumbnails are embedded instead of the complete document. The generated file
+The defaults consider source files up to 32 MiB and store at most 30 MiB of embedded payloads (before base64 encoding). Repetitive meshes use lossless DEFLATE compression and identical file bytes are deduplicated; the browser restores the exact original bytes through native `DecompressionStream` (Safari 16.4+). STL exports for the main assembly are prioritized ahead of example presets. Files excluded by limits remain indexed with a specific reason; **Open files** loads their originals. FreeCAD thumbnails are embedded instead of full native documents. When compressed data is unsupported by an older browser, open the original file manually. The generated HTML remains fully portable when copied out of the repository. The generated file
 is standalone and carries its previews when copied elsewhere. Browsers cannot
 silently enumerate adjacent folders; select files manually or regenerate the
 index when repository contents change. Large files may exceed mobile memory.
