@@ -95,6 +95,12 @@ def build(root: Path, output: Path, max_file_mb: float = 32, max_total_mb: float
                 entry['unavailable_reason'] = 'No embedded FreeCAD thumbnail. Export an STL or image preview.'
             else:
                 entry['preview'] = 'image/png'
+        elif path.suffix.lower() in {'.step', '.stp', '.iges', '.igs'}:
+            # Embedding native B-rep bytes would consume space but cannot be rendered
+            # by our browser runtime. Keep the source indexed and use an existing mesh proxy.
+            entry['unavailable_reason'] = ('Native B-rep viewing requires a CAD-kernel conversion; '
+                                           'export a same-stem STL/3MF/GLB preview.' if 'proxy' not in entry
+                                           else 'Using existing mesh preview instead of native B-rep bytes.')
         elif size > file_limit:
             entry['unavailable_reason'] = 'Source exceeds the configured per-file embedding limit.'
         else:
